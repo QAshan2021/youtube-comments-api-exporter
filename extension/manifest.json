@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Comments & Replies API Exporter",
+  "version": "1.3.0",
+  "description": "Export YouTube top-level comments and their replies through YouTube's page API without scrolling the comments page.",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Export YouTube comments"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/watch*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
